@@ -2,19 +2,15 @@
 
 ## Proyecto
 
-**Metal Explorer** es una guía en español para descubrir seis subgéneros de metal y álbumes representativos. Se desarrolló con Next.js 16, App Router y TypeScript. El objetivo fue crear una aplicación que funcionara bien como catálogo y permitiera explorar más álbumes mediante una API.
+**Metal Explorer** es una guía en español para descubrir seis subgéneros de metal y álbumes representativos. Se desarrolló con Next.js 16, App Router y TypeScript. El objetivo fue crear una aplicación que funcionara como catálogo y permitiera explorar más álbumes mediante una API.
 
 ## 1. Concepción y elección técnica
 
-Partí de la idea de hacer un catálogo musical centrado en subgéneros de metal, con páginas de descripción, álbumes recomendados, búsqueda y favoritos. Para no complicar la configuración, se decidió usar la API de búsqueda de Apple: no requiere una clave. Los textos de los subgéneros y la selección inicial de álbumes quedaron definidos dentro del proyecto.
+Partí de la idea de hacer un catálogo musical centrado en subgéneros de metal, con páginas de descripción, álbumes recomendados, búsqueda y favoritos. Para simplificar la configuración, se decidió usar la API de búsqueda de Apple, que no requiere una clave. Los textos de los subgéneros y la selección inicial de álbumes quedaron definidos dentro del proyecto.
 
 **Prompt inicial — resumen, no transcripción literal:**
 
 > Crear una aplicación llamada Metal Explorer con Next.js 16, App Router y TypeScript. Debe servir como guía para conocer subgéneros de metal y álbumes recomendados, incluir búsqueda y favoritos, tener varias rutas, diseño responsive y estados de carga y error. Generar la estructura y los componentes necesarios y explicar cómo ejecutarla.
-
-Las capturas de Claude adjuntas muestran parte de las consultas y respuestas de generación. El texto anterior resume el objetivo; no pretende reproducir palabra por palabra el prompt original.
-
-![Captura de Claude 1](Evidencias/Claude%201.jpeg)
 
 ## 2. Generación inicial e iteración de portadas
 
@@ -25,10 +21,6 @@ Claude generó una primera versión completa del proyecto. Al probarla localment
 > Revisar por qué algunas portadas faltan aunque los álbumes sí existen en Apple Music. Proponer una forma de resolverlas y mostrar los errores para poder identificar qué ocurre.
 
 La solución fue agregar el script `npm run covers`: consulta la discografía usando el ID del artista, guarda las portadas y enlaces encontrados en `src/data/covers.json` y reduce las llamadas durante el uso normal. Ejecuté el script desde la carpeta correcta del proyecto y comprobé en el navegador que las portadas faltantes ya aparecían.
-
-![Captura de Claude 2](Evidencias/Claude%202.jpeg)
-
-![Metal Explorer: portada de subgénero](Evidencias/metal-explorer1.jpeg)
 
 ## 3. Corrección de calidad y validación
 
@@ -42,10 +34,6 @@ Se actualizó `FavoritesProvider` para sincronizar favoritos con `localStorage` 
 
 También probé las rutas, búsqueda, favoritos y diseño móvil. En `/explorar` forcé un fallo sin conexión, confirmé el mensaje de error y usé «Intentar de nuevo» al volver a estar en línea. La búsqueda mostró resultados y el mensaje de estado vacío cuando no había coincidencias.
 
-![Captura de Claude 3](Evidencias/Claude%203.jpeg)
-
-![Metal Explorer: exploración y resultados](Evidencias/metal-explorer2.jpeg)
-
 ## 4. Publicación
 
 Subí el proyecto a GitHub y lo conecté con Vercel. El despliegue quedó marcado como **Ready**. Comprobé la página de inicio, la ruta `/explorar` y una búsqueda de Metallica en producción. Al final, agregué la URL pública al README.
@@ -53,10 +41,28 @@ Subí el proyecto a GitHub y lo conecté con Vercel. El despliegue quedó marcad
 - **Repositorio:** https://github.com/gavidia5161/metal-explorer
 - **Aplicación publicada:** https://metal-explorer-hazel.vercel.app/
 
-![Captura de Claude 4](Evidencias/Claude%204.jpeg)
-
-![Metal Explorer: aplicación publicada](Evidencias/metal-explorer3.jpeg)
-
 ## 5. Reflexión
 
-La IA aceleró la creación de la estructura y los componentes, pero las pruebas reales fueron necesarias para encontrar fallos que no se habían confirmado al generar el proyecto. La iteración más importante fue la de las portadas: comparé el resultado con Apple Music, compartí lo observado con la IA, apliqué la solución y volví a probar. También verifiqué los cambios de lint, tipos y compilación antes de publicar.
+La IA aceleró la creación de la estructura y los componentes, pero las pruebas reales fueron necesarias para encontrar problemas que no se habían confirmado al generar el proyecto. La iteración más importante fue la de las portadas: comparé el resultado con Apple Music, compartí lo observado con la IA, apliqué la solución y volví a probar. También verifiqué lint, tipos y compilación antes de publicar.
+
+## Evidencias del proceso con Claude
+
+Estas capturas documentan el encargo inicial, las decisiones del proyecto, la generación y las consultas para resolver el problema de las portadas. Los prompts escritos arriba son resúmenes del proceso, no transcripciones exactas.
+
+![Claude: requisito inicial y propuesta](Evidencias/Claude%201.jpeg)
+
+![Claude: generación e iteración del proyecto](Evidencias/Claude%202.jpeg)
+
+![Claude: revisión del desafío de las portadas](Evidencias/Claude%203.jpeg)
+
+![Claude: solución y siguientes pasos](Evidencias/Claude%204.jpeg)
+
+## Evidencias de la aplicación funcionando
+
+Las siguientes capturas muestran pantallas de Metal Explorer ya ejecutándose.
+
+![Metal Explorer: pantalla 1](Evidencias/metal-explorer1.jpeg)
+
+![Metal Explorer: pantalla 2](Evidencias/metal-explorer2.jpeg)
+
+![Metal Explorer: pantalla 3](Evidencias/metal-explorer3.jpeg)
