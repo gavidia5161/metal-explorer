@@ -50,11 +50,21 @@ export function AlbumCard({ album }: { album: Album }) {
           {album.link ? (
             <a
               href={album.link}
-              className="text-link"
+              className="apple-music-badge-link"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`Escuchar ${album.title} de ${album.artist} en Apple Music`}
             >
-              Ver en Apple Music
+              {/* Distintivo oficial de Apple Music; enlaza directamente a este álbum. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                className="apple-music-badge"
+                src="https://tools.applemediaservices.com/api/badges/listen-on-apple-music/badge/es-es?size=250x54"
+                alt="Escucha en Apple Music"
+                width={250}
+                height={54}
+                loading="lazy"
+              />
             </a>
           ) : (
             <span />

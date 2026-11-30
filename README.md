@@ -109,5 +109,7 @@ Si un álbum no está en `covers.json`, la app intenta una búsqueda en vivo com
 
 ## Créditos y límites
 
-- Portadas y búsqueda: API de búsqueda de Apple (iTunes Search API). Úsala solo para promocionar contenido de su tienda y sin fines comerciales; revisa sus términos vigentes.
+- Portadas y búsqueda: API de búsqueda de Apple (iTunes Search API). Cada tarjeta enlaza a su álbum en Apple Music y muestra el distintivo oficial **Listen on Apple Music**, servido desde las herramientas de marketing de Apple.
+- Apple indica que el material promocional de la Search API debe usarse para promocionar el contenido correspondiente y junto a un distintivo aprobado. La página de términos de Search API todavía menciona el distintivo “Download on iTunes”, mientras que la guía vigente de identidad de Apple Music indica usar “Listen on Apple Music” para enlaces a álbumes de Apple Music. Para este proyecto se usa el distintivo oficial de Apple Music y enlaces directos al álbum; si se requiere certeza sobre cómo aplica la condición antigua de iTunes a este uso educativo, hay que consultarlo con el docente o con Apple antes de presentarlo como cumplimiento legal confirmado.
+- Fuentes oficiales: [Apple Search API](https://performance-partners.apple.com/search-api), [Apple Music Marketing Tools](https://artists.apple.com/support/1117-apple-music-marketing-tools) y [Apple Music Identity Guidelines](https://marketing.services.apple/apple-music-identity-guidelines).
 - Los textos de los subgéneros son un resumen sencillo pensado para principiantes.

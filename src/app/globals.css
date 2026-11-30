@@ -479,6 +479,19 @@ p {
   font-weight: 600;
 }
 
+.apple-music-badge-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 0.35rem;
+}
+
+.apple-music-badge {
+  display: block;
+  width: 139px;
+  height: auto;
+}
+
 .text-link-inline {
   font-weight: 600;
 }
