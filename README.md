@@ -2,6 +2,10 @@
 
 Guía para principiantes para explorar **subgéneros y álbumes de metal**. Proyecto de clase hecho con Next.js (App Router) y TypeScript.
 
+## Aplicación en producción
+
+La aplicación está publicada en [metal-explorer-hazel.vercel.app](https://metal-explorer-hazel.vercel.app/).
+
 ## Qué hace
 
 - **Inicio (`/`)**: presentación, atajos a los subgéneros y álbumes para empezar.
@@ -90,22 +94,12 @@ Si algún álbum no se resuelve, el script lo avisa. Puedes ayudarlo en `src/dat
 
 Si un álbum no está en `covers.json`, la app intenta una búsqueda en vivo como plan B y, si falla, muestra una portada de reemplazo (el motivo queda escrito en la terminal con `[portadas]`).
 
-## Publicar (GitHub + Vercel)
+## Repositorio y despliegue
 
-1. Crea un repositorio vacío en GitHub.
-2. En esta carpeta:
-   ```bash
-   git init
-   git add .
-   git commit -m "Primera versión de Metal Explorer"
-   git branch -M main
-   git remote add origin https://github.com/TU-USUARIO/metal-explorer.git
-   git push -u origin main
-   ```
-   Asegúrate de incluir `package-lock.json` (se crea con `npm install`).
-3. En [vercel.com](https://vercel.com), crea un proyecto nuevo e importa el repositorio. Vercel detecta Next.js solo.
-4. En *Settings > Environment Variables* agrega `NEXT_PUBLIC_SITE_URL` con la URL que te dé Vercel (opcional: `ITUNES_COUNTRY`).
-5. Despliega. Cada `git push` a `main` publica una versión nueva.
+- **GitHub:** [gavidia5161/metal-explorer](https://github.com/gavidia5161/metal-explorer)
+- **Producción:** [metal-explorer-hazel.vercel.app](https://metal-explorer-hazel.vercel.app/)
+
+El proyecto está conectado a Vercel con la configuración de Next.js. Cada cambio que se suba a la rama `main` inicia un nuevo despliegue. Si se configura `NEXT_PUBLIC_SITE_URL` en Vercel, debe tener el valor `https://metal-explorer-hazel.vercel.app`; `ITUNES_COUNTRY` es opcional y por defecto usa `US`.
 
 ## Créditos y límites
 
